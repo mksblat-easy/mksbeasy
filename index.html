@@ -16,15 +16,11 @@
             overflow-x: hidden;
             box-sizing: border-box;
 
-            /* خلفية جذابة تجمع بين الإضاءة الناعمة والنمط الهندسي الخفيف */
-            background-color: #f8fafc;
+            background-color: #0f172a;
             background-image:
-                radial-gradient(circle at 15% 15%, rgba(13, 148, 136, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 50% 85%, rgba(37, 99, 235, 0.12) 0%, transparent 50%),
-                linear-gradient(rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+                radial-gradient(circle at 15% 20%, rgba(13, 148, 136, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(124, 58, 237, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.25) 0%, transparent 50%);
         }
         .lang-btn {
             position: fixed;
@@ -33,27 +29,31 @@
             padding: 8px 16px;
             font-size: 0.95rem;
             font-weight: bold;
-            color: #2563eb;
-            background-color: rgba(255, 255, 255, 0.85);
+            color: #93c5fd;
+            background-color: rgba(30, 41, 59, 0.85);
             backdrop-filter: blur(8px);
-            border: 1px solid #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.3);
             border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
             transition: all 0.2s ease;
             z-index: 10;
         }
         .lang-btn:hover {
-            background-color: #ffffff;
-            border-color: #2563eb;
+            color: #ffffff;
+            background-color: rgba(37, 99, 235, 0.45);
+            border-color: #60a5fa;
             transform: translateY(-1px);
+        }
+        .lang-btn:active {
+            transform: translateY(0) scale(0.98);
         }
         h1 {
             font-size: 2.5rem;
             text-align: center;
             margin: 0;
             padding: 0 20px;
-            background: linear-gradient(90deg, #0d9488, #2563eb, #7c3aed);
+            background: linear-gradient(90deg, #2dd4bf, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: moveSideToSide 4s ease-in-out infinite alternate;
@@ -61,15 +61,15 @@
         .subtitle {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #0f766e;
-            background-color: rgba(255, 255, 255, 0.8);
+            color: #99f6e4;
+            background-color: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(13, 148, 136, 0.25);
+            border: 1px solid rgba(45, 212, 191, 0.35);
             padding: 6px 20px;
             border-radius: 999px;
             margin: 14px 0 0;
             text-align: center;
-            box-shadow: 0 2px 10px rgba(13, 148, 136, 0.08);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
         }
         .divider {
             width: 80%;
@@ -78,35 +78,69 @@
             border: none;
             border-radius: 4px;
             margin: 20px auto 32px;
-            background: linear-gradient(90deg, #0d9488, #2563eb, #7c3aed);
-            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25);
+            background: linear-gradient(90deg, #2dd4bf, #60a5fa, #c084fc);
+            box-shadow: 0 2px 12px rgba(96, 165, 250, 0.35);
         }
         .gallery {
             width: 100%;
-            max-width: 900px;
+            max-width: 1280px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            box-sizing: border-box;
         }
         .gallery a {
+            position: relative;
             display: block;
-            background-color: #ffffff;
+            min-width: 0;
+            background-color: #1e293b;
             padding: 6px;
             border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            box-sizing: border-box;
         }
         .gallery a:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+            border-color: rgba(96, 165, 250, 0.75);
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.3);
         }
         .gallery img {
             width: 100%;
-            height: 220px;
+            height: 170px;
             object-fit: cover;
             border-radius: 10px;
             display: block;
+            transition: transform 0.35s ease;
+        }
+        .gallery a:hover img {
+            transform: scale(1.04);
+        }
+        .card-badge {
+            position: absolute;
+            top: 14px;
+            inset-inline-start: 14px;
+            padding: 3px 9px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.92), rgba(37, 99, 235, 0.92));
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            pointer-events: none;
+        }
+
+        @media (max-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 640px) {
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @keyframes moveSideToSide {
@@ -127,34 +161,49 @@
     <hr class="divider">
 
     <section class="gallery" aria-label="Image gallery">
-<a href="https://timebucks.com/?refID=227026111" target="_blank" rel="noopener noreferrer">
-            <img id="img-1" src="images/photo1.jpg" alt="صورة توضيحية أولى">
+        <a href="https://timebucks.com/?refID=227026111" target="_blank" rel="noopener noreferrer">
+            <span class="card-badge">01</span>
+            <img id="img-1" src="images/photo1.jpg" alt="First illustrative image">
         </a>
 
         <a href="https://www.rewardjoy.com/?r=ltrch" target="_blank" rel="noopener noreferrer">
-            <img id="img-2" src="images/photo2.jpg" alt="صورة توضيحية ثانية">
+            <span class="card-badge">02</span>
+            <img id="img-2" src="images/photo2.jpg" alt="Second illustrative image">
         </a>
 
         <a href="https://bnbpick.io/?ref=mksblat" target="_blank" rel="noopener noreferrer">
-            <img id="img-3" src="images/photo3.jpg" alt="صورة توضيحية ثالثة">
+            <span class="card-badge">03</span>
+            <img id="img-3" src="images/photo3.jpg" alt="Third illustrative image">
         </a>
-<a href="https://viefaucet.com?r=68b1dc46538489cac70770ed" target="_blank" rel="noopener noreferrer">
-            <img id="img-4" src="images/photo4.jpg" alt="صورة توضيحية رابعة">
+
+        <a href="https://viefaucet.com?r=68b1dc46538489cac70770ed" target="_blank" rel="noopener noreferrer">
+            <span class="card-badge">04</span>
+            <img id="img-4" src="images/photo4.jpg" alt="Fourth illustrative image">
         </a>
-<a href="https://earnbitmoon.club/?ref=1165112" target="_blank" rel="noopener noreferrer">
-            <img id="img-5" src="images/photo5.jpg" alt="صورة توضيحية الخامسة">
+
+        <a href="https://earnbitmoon.club/?ref=1165112" target="_blank" rel="noopener noreferrer">
+            <span class="card-badge">05</span>
+            <img id="img-5" src="images/photo5.jpg" alt="Fifth illustrative image">
         </a>
-<a href="https://faucetpay.io/r/9419230" target="_blank" rel="noopener noreferrer">
-            <img id="img-6" src="images/photo6.jpg" alt="صورة توضيحية السادسة">
+
+        <a href="https://faucetpay.io/r/9419230" target="_blank" rel="noopener noreferrer">
+            <span class="card-badge">06</span>
+            <img id="img-6" src="images/photo6.jpg" alt="Sixth illustrative image">
         </a>
-<a href="https://freebtcco.in?ref=y-Mv8r0EmS" target="_blank" rel="noopener noreferrer">
-            <img id="img-7" src="images/photo7.jpg" alt="صورة توضيحية سابعة">
+
+        <a href="https://freebtcco.in?ref=y-Mv8r0EmS" target="_blank" rel="noopener noreferrer">
+            <span class="card-badge">07</span>
+            <img id="img-7" src="images/photo7.jpg" alt="Seventh illustrative image">
         </a>
-<a href="https://freeeth.in?ref=BUTHxTtE_m" target="_blank" rel="noopener noreferrer">
-            <img id="img-8" src="images/photo8.jpg" alt="صورة توضيحية ثامنة">
+
+        <a href="https://freeeth.in?ref=BUTHxTtE_m" target="_blank" rel="noopener noreferrer">
+            <span class="card-badge">08</span>
+            <img id="img-8" src="images/photo8.jpg" alt="Eighth illustrative image">
         </a>
-<a href="https://lagfaucet.online/?r=tba9sj37" target="_blank" rel="noopener noreferrer">
-            <img id="img-9" src="images/photo9.jpg" alt="صورة توضيحية تاسعة">
+
+        <a href="https://lagfaucet.online/?r=tba9sj37" target="_blank" rel="noopener noreferrer">
+            <span class="card-badge">09</span>
+            <img id="img-9" src="images/photo9.jpg" alt="Ninth illustrative image">
         </a>
     </section>
 
@@ -170,13 +219,13 @@
                 btnText: 'عربي',
                 alt1: 'First illustrative image',
                 alt2: 'Second illustrative image',
-                alt3: 'Third illustrative image'
-alt4: 'Fourth illustrative image'
-alt5: 'Fourth illustrative image'
-alt6: 'Fourth illustrative image'
-alt7: 'Fourth illustrative image'
-alt8: 'Fourth illustrative image'
-alt9: 'Fourth illustrative image'
+                alt3: 'Third illustrative image',
+                alt4: 'Fourth illustrative image',
+                alt5: 'Fifth illustrative image',
+                alt6: 'Sixth illustrative image',
+                alt7: 'Seventh illustrative image',
+                alt8: 'Eighth illustrative image',
+                alt9: 'Ninth illustrative image'
             },
             ar: {
                 dir: 'rtl',
@@ -186,13 +235,13 @@ alt9: 'Fourth illustrative image'
                 btnText: 'English',
                 alt1: 'صورة توضيحية أولى',
                 alt2: 'صورة توضيحية ثانية',
-                alt3: 'صورة توضيحية ثالثة'
-alt4: 'صورة توضيحية رابعة'
-alt5: 'صورة توضيحية خامسة'
-alt6: 'صورة توضيحية سادسة'
-alt7: 'صورة توضيحية سابعة'
-alt8: 'صورة توضيحية ثامنة'
-alt9: 'صورة توضيحية تاسعة'
+                alt3: 'صورة توضيحية ثالثة',
+                alt4: 'صورة توضيحية رابعة',
+                alt5: 'صورة توضيحية خامسة',
+                alt6: 'صورة توضيحية سادسة',
+                alt7: 'صورة توضيحية سابعة',
+                alt8: 'صورة توضيحية ثامنة',
+                alt9: 'صورة توضيحية تاسعة'
             }
         };
 
@@ -209,12 +258,12 @@ alt9: 'صورة توضيحية تاسعة'
             document.getElementById('img-1').alt = data.alt1;
             document.getElementById('img-2').alt = data.alt2;
             document.getElementById('img-3').alt = data.alt3;
-document.getElementById('img-4').alt = data.alt4;
-document.getElementById('img-5').alt = data.alt5;
-document.getElementById('img-6').alt = data.alt6;
-document.getElementById('img-7').alt = data.alt7;
-document.getElementById('img-8').alt = data.alt8;
-document.getElementById('img-9').alt = data.alt9;
+            document.getElementById('img-4').alt = data.alt4;
+            document.getElementById('img-5').alt = data.alt5;
+            document.getElementById('img-6').alt = data.alt6;
+            document.getElementById('img-7').alt = data.alt7;
+            document.getElementById('img-8').alt = data.alt8;
+            document.getElementById('img-9').alt = data.alt9;
         }
     </script>
 
